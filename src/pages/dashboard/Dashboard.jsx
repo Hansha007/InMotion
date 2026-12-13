@@ -12,6 +12,8 @@ import {
   Cell,
 } from "recharts";
 import { Link } from "react-router-dom";
+import { getNetworkSnapshot, networkTimeline } from "../../data/network";
+import { NetworkMap as SharedNetworkMap } from "../../components/map/NetworkMap";
 import "./Dashboard.css";
 
 /* =========================================================
@@ -298,304 +300,26 @@ const fleetData = [
 const fleetColors = ["#22C55E", "#2196F3", "#FACC15", "#EF4444"];
 
 /* =========================================================
-   MAP DATA
-   ========================================================= */
-
-const cities = [
-  { name: "Delhi", x: 42, y: 23 },
-  { name: "Mumbai", x: 30, y: 64 },
-  { name: "Bengaluru", x: 40, y: 88 },
-  { name: "Kolkata", x: 68, y: 45 },
-];
-
-const warehouses = [
-  { name: "WH-03", x: 44, y: 12 },
-  { name: "WH-02", x: 19, y: 58 },
-  { name: "WH-04", x: 74, y: 58 },
-  { name: "WH-01", x: 43, y: 95 },
-];
-
-const vehicles = [
-  { x: 50, y: 35 },
-  { x: 28, y: 70 },
-  { x: 56, y: 63 },
-  { x: 77, y: 80 },
-  { x: 45, y: 77 },
-];
-
-/* =========================================================
    MAP
    ========================================================= */
 
-function NetworkMap() {
-  const [zoom, setZoom] = useState(1);
+function DashboardNetworkMap() {
+  const [selected, setSelected] = useState(null);
+  const snapshot = getNetworkSnapshot(networkTimeline.end);
 
   return (
-    <div className="network-map">
-      <div className="map-glow map-glow-one" />
-      <div className="map-glow map-glow-two" />
-      <div className="map-grid" />
-
-      <svg
-        className="network-map-svg"
-        viewBox="0 0 900 470"
-        preserveAspectRatio="none"
-        style={{ transform: `scale(${zoom})` }}
-      >
-        <defs>
-          <filter id="blueGlow">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          <filter id="cityGlow">
-            <feGaussianBlur stdDeviation="6" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          <linearGradient id="networkLand" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#092033" />
-            <stop offset="50%" stopColor="#061827" />
-            <stop offset="100%" stopColor="#03111d" />
-          </linearGradient>
-        </defs>
-
-        {/* Stylized geographic landmass */}
-        <path
-          className="map-land"
-          fill="url(#networkLand)"
-          d="
-            M160 75
-            C225 42 315 48 374 70
-            C430 42 516 55 573 91
-            C642 80 726 112 755 170
-            C784 226 748 278 716 318
-            C691 350 672 388 631 412
-            C586 438 534 419 498 397
-            C459 420 404 426 366 397
-            C318 415 261 397 238 362
-            C199 340 179 304 188 265
-            C145 231 133 178 160 75Z
-          "
-        />
-
-        {/* Faint geographic contour lines */}
-        <g className="map-contours">
-          <path d="M184 112 C280 85 385 108 470 92 S650 105 720 150" />
-          <path d="M164 150 C280 124 358 145 451 126 S625 139 754 184" />
-          <path d="M155 190 C250 164 349 182 434 159 S620 177 746 217" />
-          <path d="M173 230 C266 204 344 219 430 196 S607 212 731 248" />
-          <path d="M196 275 C285 244 357 260 439 235 S599 252 712 286" />
-          <path d="M226 322 C310 287 385 302 460 276 S577 292 682 322" />
-          <path d="M273 360 C350 327 405 342 477 315 S584 326 650 353" />
-        </g>
-
-        {/* Satellite/light clusters */}
-        <g className="map-lights">
-          <circle cx="252" cy="145" r="2" />
-          <circle cx="278" cy="134" r="1.5" />
-          <circle cx="312" cy="174" r="2" />
-          <circle cx="348" cy="116" r="1.5" />
-          <circle cx="399" cy="137" r="2" />
-          <circle cx="462" cy="104" r="1.5" />
-          <circle cx="520" cy="152" r="2" />
-          <circle cx="584" cy="128" r="1.5" />
-          <circle cx="635" cy="177" r="2" />
-          <circle cx="694" cy="205" r="1.5" />
-          <circle cx="227" cy="256" r="1.5" />
-          <circle cx="274" cy="290" r="2" />
-          <circle cx="321" cy="326" r="1.5" />
-          <circle cx="381" cy="300" r="2" />
-          <circle cx="446" cy="350" r="1.5" />
-          <circle cx="526" cy="329" r="2" />
-          <circle cx="607" cy="351" r="1.5" />
-          <circle cx="671" cy="300" r="2" />
-        </g>
-
-        {/* Network routes */}
-        <path
-          className="route-line active-route"
-          d="M378 108 C405 143 425 180 450 215 C490 246 545 264 612 300"
-        />
-
-        <path
-          className="route-line delayed-route"
-          d="M378 108 C349 166 315 230 270 301"
-        />
-
-        <path
-          className="route-line active-route"
-          d="M270 301 C320 338 360 383 400 414"
-        />
-
-        <path
-          className="route-line risk-route"
-          d="M400 414 C472 377 540 340 612 300"
-        />
-
-        <path
-          className="route-line active-route"
-          d="M450 215 C505 225 558 250 612 300"
-        />
-
-        <path
-          className="route-line faint-route"
-          d="M378 108 C454 120 526 145 602 178 C650 198 690 218 735 250"
-        />
-
-        {/* route junctions */}
-        <g className="route-junctions">
-          <circle cx="450" cy="215" r="4" />
-          <circle cx="270" cy="301" r="4" />
-          <circle cx="400" cy="414" r="4" />
-          <circle cx="612" cy="300" r="4" />
-        </g>
-      </svg>
-
-      {/* City markers */}
-      {cities.map((city) => (
-        <div
-          className="city-marker"
-          key={city.name}
-          style={{ left: `${city.x}%`, top: `${city.y}%` }}
-        >
-          <span className="city-pulse" />
-          <span className="city-dot" />
-          <span>{city.name}</span>
-        </div>
-      ))}
-
-      {/* Warehouse markers */}
-      {warehouses.map((warehouse) => (
-        <div
-          className="warehouse-marker"
-          key={warehouse.name}
-          style={{
-            left: `${warehouse.x}%`,
-            top: `${warehouse.y}%`,
-          }}
-        >
-          <span className="warehouse-diamond">◇</span>
-          <small>{warehouse.name}</small>
-        </div>
-      ))}
-
-      {/* Vehicle markers */}
-      {vehicles.map((vehicle, index) => (
-        <div
-          className="vehicle-marker"
-          key={index}
-          style={{
-            left: `${vehicle.x}%`,
-            top: `${vehicle.y}%`,
-          }}
-        >
-          <Icon name="truck" size={15} />
-        </div>
-      ))}
-
-      {/* Map title */}
-      <div className="map-title">
-        <div className="map-title-line">
-          <span className="live-dot" />
-          <strong>LIVE NETWORK</strong>
-        </div>
-
-        <span>Warehouses • Vehicles • Routes • Real-time</span>
-      </div>
-
-      {/* Selected route */}
-      <div className="selected-route">
-        <div className="selected-route-label">
-          <Icon name="route" size={12} />
-          Selected Route
-        </div>
-
-        <h3>Delhi → Mumbai</h3>
-
-        <span className="delayed-badge">DELAYED</span>
-
-        <div className="route-detail-row">
-          <span>ETA</span>
-          <strong>
-            Apr 26, 18:45
-            <em>(+4h 30m)</em>
-          </strong>
-        </div>
-
-        <div className="route-detail-row">
-          <span>Shipment</span>
-          <strong>SHP-7842</strong>
-        </div>
-
-        <div className="route-detail-row">
-          <span>Vehicle</span>
-          <strong>🚚 VH-204</strong>
-        </div>
-
-        <Link to="/app/shipments/SHP-7842" className="route-details-button">
-          View Details
-          <Icon name="arrow" size={13} />
-        </Link>
-      </div>
-
-      {/* Controls */}
-      <div className="map-controls">
-        <span>N</span>
-
-        <button
-          type="button"
-          onClick={() => setZoom((value) => Math.min(value + 0.1, 1.3))}
-        >
-          <Icon name="plus" size={14} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setZoom((value) => Math.max(value - 0.1, 0.9))}
-        >
-          <Icon name="minus" size={14} />
-        </button>
-      </div>
-
-      {/* Legend */}
-      <div className="network-legend">
-        <span>
-          <i className="legend-warehouse" />
-          Warehouse
-        </span>
-
-        <span>
-          <i className="legend-vehicle" />
-          Vehicle
-        </span>
-
-        <span>
-          <i className="legend-active" />
-          Active Route
-        </span>
-
-        <span>
-          <i className="legend-risk" />
-          At Risk Route
-        </span>
-
-        <span>
-          <i className="legend-delayed" />
-          Delayed Route
-        </span>
-      </div>
-
-      <button className="network-close" type="button">
-        <Icon name="close" size={17} />
-      </button>
-    </div>
+    <SharedNetworkMap
+      filter="ALL"
+      search=""
+      statusFilter="ALL"
+      regionFilter="ALL"
+      selected={selected}
+      onSelect={setSelected}
+      onClose={() => setSelected(null)}
+      snapshot={snapshot}
+      showTimeMachine={false}
+      showVehiclePopups
+    />
   );
 }
 
@@ -979,7 +703,7 @@ function Dashboard() {
         {/* LEFT / TOP — NETWORK */}
 
         <section className="dashboard-card network-card">
-          <NetworkMap />
+          <DashboardNetworkMap />
         </section>
 
         {/* RIGHT COLUMN */}

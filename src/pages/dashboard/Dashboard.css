@@ -393,693 +393,6 @@
 
 
 /* =========================================================
-   LIVE NETWORK MAP
-   ========================================================= */
-
-.network-card {
-  height: 397px;
-}
-
-.network-map {
-  position: relative;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 48% 45%,
-      rgba(10, 68, 105, 0.4),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 25% 65%,
-      rgba(0, 87, 133, 0.22),
-      transparent 32%
-    ),
-    radial-gradient(
-      ellipse at 75% 30%,
-      rgba(12, 61, 93, 0.2),
-      transparent 30%
-    ),
-    #03101c;
-}
-
-
-/* Map grid */
-
-.map-grid {
-  position: absolute;
-
-  inset: 0;
-
-  opacity: 0.45;
-
-  background-image:
-    linear-gradient(
-      rgba(33, 150, 243, 0.06) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(33, 150, 243, 0.06) 1px,
-      transparent 1px
-    );
-
-  background-size: 27px 27px;
-}
-
-
-/* Extra map texture */
-
-.map-grid::before {
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  opacity: 0.4;
-
-  background:
-    radial-gradient(
-      circle at 14% 22%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 27% 32%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 38% 18%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 55% 27%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 72% 42%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 22% 74%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 68% 76%,
-      rgba(58, 127, 158, 0.5) 0 1px,
-      transparent 2px
-    );
-}
-
-
-/* Map glows */
-
-.map-glow {
-  position: absolute;
-
-  border-radius: 50%;
-
-  pointer-events: none;
-
-  filter: blur(20px);
-}
-
-.map-glow-one {
-  width: 180px;
-  height: 180px;
-
-  left: 24%;
-  top: 25%;
-
-  background: rgba(0, 153, 255, 0.09);
-}
-
-.map-glow-two {
-  width: 150px;
-  height: 150px;
-
-  right: 14%;
-  bottom: 12%;
-
-  background: rgba(0, 214, 255, 0.07);
-}
-
-
-/* SVG map */
-
-.network-map-svg {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  transform-origin: center;
-
-  transition: transform 0.25s ease;
-}
-
-.map-land {
-  opacity: 0.75;
-
-  stroke: rgba(24, 106, 141, 0.38);
-
-  stroke-width: 1;
-}
-
-.map-contours {
-  fill: none;
-
-  stroke: rgba(36, 132, 170, 0.17);
-
-  stroke-width: 1;
-}
-
-.map-lights circle {
-  fill: #f8bd64;
-
-  opacity: 0.65;
-
-  filter: drop-shadow(0 0 3px rgba(248, 189, 100, 0.6));
-}
-
-.route-line {
-  fill: none;
-
-  stroke-width: 1.5;
-
-  vector-effect: non-scaling-stroke;
-
-  filter: drop-shadow(0 0 3px rgba(33, 150, 243, 0.5));
-}
-
-.active-route {
-  stroke: #2196f3;
-}
-
-.delayed-route {
-  stroke: #ef4444;
-
-  stroke-dasharray: 7 5;
-
-  filter:
-    drop-shadow(0 0 4px rgba(239, 68, 68, 0.7));
-}
-
-.risk-route {
-  stroke: #facc15;
-
-  stroke-dasharray: 6 5;
-
-  filter:
-    drop-shadow(0 0 4px rgba(250, 204, 21, 0.6));
-}
-
-.faint-route {
-  stroke: #3b82b9;
-
-  opacity: 0.38;
-
-  stroke-width: 1;
-}
-
-.route-junctions circle {
-  fill: #dff6ff;
-
-  stroke: #2196f3;
-
-  stroke-width: 2;
-
-  filter:
-    drop-shadow(0 0 7px rgba(33, 150, 243, 0.8));
-}
-
-
-/* Map title */
-
-.map-title {
-  position: absolute;
-
-  left: 14px;
-  top: 12px;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 3px;
-
-  z-index: 5;
-}
-
-.map-title-line {
-  display: flex;
-  align-items: center;
-
-  gap: 7px;
-}
-
-.map-title strong {
-  color: #e9f3fb;
-
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.map-title > span:last-child {
-  color: #8194a8;
-
-  font-size: 9px;
-}
-
-.live-dot {
-  width: 9px;
-  height: 9px;
-
-  border-radius: 50%;
-
-  background: #22c55e;
-
-  box-shadow:
-    0 0 0 3px rgba(34, 197, 94, 0.12),
-    0 0 10px rgba(34, 197, 94, 0.65);
-}
-
-
-/* City markers */
-
-.city-marker {
-  position: absolute;
-
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
-  transform: translate(-50%, -50%);
-
-  z-index: 4;
-
-  color: #dce9f5;
-
-  font-size: 10px;
-  font-weight: 500;
-
-  white-space: nowrap;
-}
-
-.city-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: #2196f3;
-
-  border: 2px solid #e3f7ff;
-
-  box-shadow:
-    0 0 0 3px rgba(33, 150, 243, 0.15),
-    0 0 12px rgba(33, 150, 243, 0.8);
-}
-
-.city-pulse {
-  position: absolute;
-
-  width: 15px;
-  height: 15px;
-
-  left: -4px;
-  top: -4px;
-
-  border-radius: 50%;
-
-  background: rgba(33, 150, 243, 0.12);
-}
-
-
-/* Warehouse */
-
-.warehouse-marker {
-  position: absolute;
-
-  display: flex;
-  align-items: center;
-
-  gap: 3px;
-
-  transform: translate(-50%, -50%);
-
-  z-index: 4;
-
-  color: #65c4ff;
-
-  font-size: 14px;
-
-  text-shadow:
-    0 0 8px rgba(33, 150, 243, 0.6);
-}
-
-.warehouse-marker small {
-  color: #9bb2c7;
-
-  font-size: 8px;
-}
-
-.warehouse-diamond {
-  font-size: 17px;
-}
-
-
-/* Vehicles */
-
-.vehicle-marker {
-  position: absolute;
-
-  width: 28px;
-  height: 28px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transform: translate(-50%, -50%);
-
-  z-index: 5;
-
-  color: #4bb7ff;
-
-  background: rgba(2, 19, 34, 0.88);
-
-  border: 1px solid #168ee0;
-
-  border-radius: 6px;
-
-  box-shadow:
-    0 0 12px rgba(33, 150, 243, 0.25);
-}
-
-
-/* Selected route */
-
-.selected-route {
-  position: absolute;
-
-  top: 42px;
-  right: 13px;
-
-  z-index: 8;
-
-  width: 158px;
-
-  padding: 12px;
-
-  box-sizing: border-box;
-
-  background: rgba(5, 17, 31, 0.95);
-
-  border: 1px solid #245078;
-
-  border-radius: 7px;
-
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.35);
-}
-
-.selected-route-label {
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
-  color: #a7b3c2;
-
-  font-size: 9px;
-}
-
-.selected-route h3 {
-  margin: 8px 0 0;
-
-  color: #f5f7fa;
-
-  font-size: 13px;
-}
-
-.delayed-badge {
-  display: inline-block;
-
-  margin-top: 7px;
-
-  padding: 4px 7px;
-
-  color: #ff7373;
-
-  background: rgba(239, 68, 68, 0.14);
-
-  border-radius: 4px;
-
-  font-size: 8px;
-
-  font-weight: 700;
-}
-
-.route-detail-row {
-  display: grid;
-
-  grid-template-columns: 1fr auto;
-
-  gap: 8px;
-
-  padding: 7px 0;
-
-  border-bottom: 1px solid rgba(24, 48, 74, 0.75);
-}
-
-.route-detail-row span {
-  color: #6f7d8e;
-
-  font-size: 9px;
-}
-
-.route-detail-row strong {
-  color: #d6e2ed;
-
-  font-size: 9px;
-
-  font-weight: 500;
-
-  text-align: right;
-}
-
-.route-detail-row em {
-  display: block;
-
-  margin-top: 2px;
-
-  color: #ef4444;
-
-  font-size: 8px;
-
-  font-style: normal;
-}
-
-.route-details-button {
-  height: 32px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 7px;
-
-  margin-top: 10px;
-
-  color: #f5f7fa;
-
-  background: #126fc1;
-
-  border: 1px solid #2196f3;
-
-  border-radius: 5px;
-
-  font-size: 9px;
-
-  text-decoration: none;
-}
-
-.route-details-button:hover {
-  background: #1680dc;
-}
-
-
-/* Map controls */
-
-.map-controls {
-  position: absolute;
-
-  right: 12px;
-  bottom: 46px;
-
-  z-index: 8;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 3px;
-}
-
-.map-controls > span {
-  color: #9fb1c1;
-
-  font-size: 8px;
-}
-
-.map-controls button {
-  width: 26px;
-  height: 26px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  color: #a7b3c2;
-
-  background: rgba(7, 17, 31, 0.9);
-
-  border: 1px solid #18304a;
-
-  border-radius: 4px;
-
-  cursor: pointer;
-}
-
-.map-controls button:hover {
-  color: #f5f7fa;
-
-  border-color: #2196f3;
-}
-
-
-/* Legend */
-
-.network-legend {
-  position: absolute;
-
-  left: 10px;
-  right: 10px;
-  bottom: 9px;
-
-  z-index: 9;
-
-  min-height: 28px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 15px;
-
-  padding: 0 9px;
-
-  box-sizing: border-box;
-
-  color: #a7b3c2;
-
-  background: rgba(4, 14, 26, 0.91);
-
-  border: 1px solid #18304a;
-
-  border-radius: 5px;
-
-  font-size: 8px;
-}
-
-.network-legend span {
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
-  white-space: nowrap;
-}
-
-.legend-warehouse {
-  width: 7px;
-  height: 7px;
-
-  border: 1px solid #2196f3;
-
-  transform: rotate(45deg);
-}
-
-.legend-vehicle {
-  width: 10px;
-  height: 6px;
-
-  border: 1px solid #2196f3;
-
-  border-radius: 2px;
-}
-
-.legend-active,
-.legend-risk,
-.legend-delayed {
-  width: 20px;
-  height: 2px;
-}
-
-.legend-active {
-  background: #2196f3;
-}
-
-.legend-risk {
-  border-top: 2px dashed #facc15;
-}
-
-.legend-delayed {
-  border-top: 2px dashed #ef4444;
-}
-
-.network-close {
-  position: absolute;
-
-  top: 11px;
-  right: 12px;
-
-  z-index: 10;
-
-  width: 25px;
-  height: 25px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  color: #2196f3;
-
-  background: transparent;
-
-  border: none;
-
-  cursor: pointer;
-}
-
-
-/* =========================================================
    ALERTS
    ========================================================= */
 
@@ -1586,9 +899,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .network-card {
-    height: 380px;
-  }
 
   .selected-route {
     width: 145px;
@@ -1615,9 +925,6 @@
     font-size: 25px;
   }
 
-  .network-card {
-    height: 360px;
-  }
 
   .selected-route {
     width: 130px;
@@ -1661,4 +968,155 @@
 
     margin-left: 0;
   }
+}
+
+html[data-theme="light"] .dashboard-page {
+  background: var(--theme-paper-background);
+  color: var(--theme-ink);
+}
+
+html[data-theme="light"] .dashboard-header h1,
+html[data-theme="light"] .kpi-value,
+html[data-theme="light"] .card-header h2,
+html[data-theme="light"] .alert-title,
+html[data-theme="light"] .activity-text strong,
+html[data-theme="light"] .donut-center strong,
+html[data-theme="light"] .fleet-item strong {
+  color: var(--theme-ink);
+}
+
+html[data-theme="light"] .dashboard-header p,
+html[data-theme="light"] .dashboard-refresh,
+html[data-theme="light"] .kpi-label,
+html[data-theme="light"] .alert-row,
+html[data-theme="light"] .chart-legend,
+html[data-theme="light"] .fleet-item {
+  color: var(--theme-secondary-ink);
+}
+
+html[data-theme="light"] .kpi-change,
+html[data-theme="light"] .alert-table-header,
+html[data-theme="light"] .alert-arrow,
+html[data-theme="light"] .activity-time,
+html[data-theme="light"] .activity-text span,
+html[data-theme="light"] .donut-center span,
+html[data-theme="light"] .fleet-item small,
+html[data-theme="light"] .dashboard-footer {
+  color: var(--theme-muted-ink);
+}
+
+html[data-theme="light"] .kpi-change .positive {
+  color: #18764a;
+}
+
+html[data-theme="light"] .kpi-change .warning {
+  color: #80600a;
+}
+
+html[data-theme="light"] .kpi-change .negative {
+  color: #b43232;
+}
+
+html[data-theme="light"] .dashboard-refresh,
+html[data-theme="light"] .kpi-card,
+html[data-theme="light"] .dashboard-card {
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .dashboard-card {
+  box-shadow: 0 6px 20px rgb(75 60 39 / 8%);
+}
+
+html[data-theme="light"] .dashboard-refresh:hover,
+html[data-theme="light"] .kpi-card:hover,
+html[data-theme="light"] .alert-row:hover {
+  background: var(--theme-hover);
+}
+
+html[data-theme="light"] .kpi-card.blue {
+  border-color: #b7d5e7;
+}
+
+html[data-theme="light"] .kpi-card.green {
+  border-color: #bfd9c9;
+}
+
+html[data-theme="light"] .kpi-card.yellow {
+  border-color: #e2d5a9;
+}
+
+html[data-theme="light"] .kpi-card.red {
+  border-color: #e6c6c1;
+}
+
+html[data-theme="light"] .card-header,
+html[data-theme="light"] .alert-table-header,
+html[data-theme="light"] .alert-row,
+html[data-theme="light"] .activity-item {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .card-header a,
+html[data-theme="light"] .header-blue-icon,
+html[data-theme="light"] .kpi-icon {
+  color: var(--theme-accent-ink);
+}
+
+html[data-theme="light"] .card-header a:hover {
+  color: var(--theme-ink);
+}
+
+html[data-theme="light"] .severity.critical {
+  color: #a73232;
+  background: #fae9e6;
+  border-color: #ebc8c1;
+}
+
+html[data-theme="light"] .severity.high {
+  color: #a84c15;
+  background: #fbede2;
+  border-color: #ecd0b7;
+}
+
+html[data-theme="light"] .severity.medium {
+  color: #80600a;
+  background: #f7f0d9;
+  border-color: #e5d7a8;
+}
+
+html[data-theme="light"] .activity-symbol.shipment,
+html[data-theme="light"] .activity-symbol.resolved {
+  color: #18764a;
+  background: #e6f2e9;
+}
+
+html[data-theme="light"] .activity-symbol.vehicle {
+  color: #aa3434;
+  background: #fae9e6;
+}
+
+html[data-theme="light"] .activity-symbol.route {
+  color: var(--theme-accent-ink);
+  background: #e9f2f7;
+}
+
+html[data-theme="light"] .activity-symbol.warehouse {
+  color: #6d53a1;
+  background: #f0ebf8;
+}
+
+html[data-theme="light"] .delivery-card .card-header select {
+  color: var(--theme-secondary-ink);
+  background: var(--theme-input);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .donut-center strong,
+html[data-theme="light"] .fleet-item strong {
+  color: var(--theme-ink);
+}
+
+html[data-theme="light"] .footer-separator {
+  background: var(--theme-border);
 }

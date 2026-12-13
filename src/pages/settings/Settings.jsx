@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Bell, Check, Save, ShieldCheck, SunMoon, UserRound } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import useTheme from "../../hooks/useTheme";
 
 const settingTabs = [
   { key: "profile", label: "Profile", icon: UserRound },
@@ -49,7 +50,89 @@ function ProfileSettings({ profile, setProfile, onSave, onSecurityAction }) {
 }
 
 function AppearanceSettings({ appearance, setAppearance, onSave }) {
-  return <div><SettingsSectionHeader eyebrow="APPEARANCE" description="Customize how InMotion looks and behaves." /><div className="divide-y divide-[#18304A]"><div className="py-6"><p className="text-[10px] font-semibold tracking-[0.16em] text-[#6F7D8E]">THEME</p><div className="mt-3 inline-flex rounded-md border border-[#18304A] p-1">{["dark", "system", "light"].map((theme) => <button key={theme} type="button" onClick={() => setAppearance((current) => ({ ...current, theme }))} className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] ${appearance.theme === theme ? "rounded bg-[#2196F3]/20 text-[#38BDF8]" : "text-[#7F91A5] hover:text-white"}`}>{theme}</button>)}</div><p className="mt-2 text-[11px] text-[#6F7D8E]">Dark is the preferred control-center theme.</p></div><div className="flex items-center justify-between py-5"><div><p className="text-[12px] font-medium text-white">Accent Color</p><p className="mt-1 text-[11px] text-[#7F91A5]">Current: Electric Blue</p></div><span className="h-5 w-5 rounded-full border-2 border-[#07111F] bg-[#2196F3] shadow-[0_0_0_1px_#38516B]" /></div><div className="flex items-center justify-between py-5"><div><p className="text-[12px] font-medium text-white">Reduce Motion</p><p className="mt-1 text-[11px] text-[#7F91A5]">Reduce non-essential animations across InMotion.</p></div><Toggle checked={appearance.reduceMotion} onChange={(value) => setAppearance((current) => ({ ...current, reduceMotion: value }))} label="Reduce Motion" /></div><div className="flex items-center justify-between py-5"><div><p className="text-[12px] font-medium text-white">Compact Mode</p><p className="mt-1 text-[11px] text-[#7F91A5]">Display more operational information with reduced spacing.</p></div><Toggle checked={appearance.compactMode} onChange={(value) => setAppearance((current) => ({ ...current, compactMode: value }))} label="Compact Mode" /></div></div><button type="button" onClick={onSave} className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#087CF0] px-4 py-2.5 text-[10px] font-bold tracking-[0.1em] text-white hover:bg-[#1686F5]"><Save size={14} /> SAVE PREFERENCES</button></div>;
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <div>
+      <SettingsSectionHeader
+        eyebrow="APPEARANCE"
+        description="Customize how InMotion looks and behaves."
+      />
+      <div className="divide-y divide-[#18304A]">
+        <div className="py-6">
+          <p className="text-[10px] font-semibold tracking-[0.16em] text-[#6F7D8E]">
+            THEME
+          </p>
+          <div className="mt-3 inline-flex rounded-md border border-[#18304A] p-1">
+            {["dark", "system", "light"].map((themeOption) => (
+              <button
+                key={themeOption}
+                type="button"
+                onClick={() => setTheme(themeOption)}
+                aria-pressed={theme === themeOption}
+                className={`px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                  theme === themeOption
+                    ? "rounded bg-[#2196F3]/20 text-[#38BDF8]"
+                    : "text-[#7F91A5] hover:text-white"
+                }`}
+              >
+                {themeOption}
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-[#6F7D8E]">
+            Dark is the preferred control-center theme.
+          </p>
+        </div>
+        <div className="flex items-center justify-between py-5">
+          <div>
+            <p className="text-[12px] font-medium text-white">Accent Color</p>
+            <p className="mt-1 text-[11px] text-[#7F91A5]">
+              Current: Electric Blue
+            </p>
+          </div>
+          <span className="h-5 w-5 rounded-full border-2 border-[#07111F] bg-[#2196F3] shadow-[0_0_0_1px_#38516B]" />
+        </div>
+        <div className="flex items-center justify-between py-5">
+          <div>
+            <p className="text-[12px] font-medium text-white">Reduce Motion</p>
+            <p className="mt-1 text-[11px] text-[#7F91A5]">
+              Reduce non-essential animations across InMotion.
+            </p>
+          </div>
+          <Toggle
+            checked={appearance.reduceMotion}
+            onChange={(value) =>
+              setAppearance((current) => ({ ...current, reduceMotion: value }))
+            }
+            label="Reduce Motion"
+          />
+        </div>
+        <div className="flex items-center justify-between py-5">
+          <div>
+            <p className="text-[12px] font-medium text-white">Compact Mode</p>
+            <p className="mt-1 text-[11px] text-[#7F91A5]">
+              Display more operational information with reduced spacing.
+            </p>
+          </div>
+          <Toggle
+            checked={appearance.compactMode}
+            onChange={(value) =>
+              setAppearance((current) => ({ ...current, compactMode: value }))
+            }
+            label="Compact Mode"
+          />
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={onSave}
+        className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#087CF0] px-4 py-2.5 text-[10px] font-bold tracking-[0.1em] text-white hover:bg-[#1686F5]"
+      >
+        <Save size={14} /> SAVE PREFERENCES
+      </button>
+    </div>
+  );
 }
 
 const notificationGroups = [{ title: "REAL-TIME ALERTS", items: [["criticalShipments", "Critical shipment alerts", "Receive immediate notifications when critical shipments are at risk."], ["vehicleBreakdowns", "Vehicle breakdowns", "Know when a vehicle stops unexpectedly."], ["routeDisruptions", "Route disruptions", "Stay informed when route conditions change."], ["warehouseIssues", "Warehouse issues", "Get notified about hub capacity and availability."]] }, { title: "OPERATIONAL UPDATES", items: [["shipmentUpdates", "Shipment status updates", "Receive status changes for active shipments."], ["dailySummary", "Daily network summary", "A concise view of daily operations."], ["weeklySummary", "Weekly performance summary", "Review network performance each week."]] }, { title: "SYSTEM", items: [["systemAnnouncements", "System announcements", "Important updates about InMotion."], ["securityAlerts", "Security alerts", "Protect your workspace and account."]] }, { title: "NOTIFICATION DELIVERY", items: [["inApp", "In-app", "Show alerts inside the control center."], ["email", "Email", "Send operational updates to your inbox."], ["push", "Push", "Receive updates on supported devices."]] }];
@@ -67,7 +150,7 @@ function Settings() {
   const location = useLocation();
   const activeKey = location.pathname.split("/").pop() === "settings" ? "profile" : location.pathname.split("/").pop();
   const [profile, setProfile] = useState(initialProfile);
-  const [appearance, setAppearance] = useState({ theme: "dark", reduceMotion: false, compactMode: false });
+  const [appearance, setAppearance] = useState({ reduceMotion: false, compactMode: false });
   const [notifications, setNotifications] = useState(initialNotifications);
   const [notice, setNotice] = useState("");
   const showNotice = (message) => { setNotice(message); setTimeout(() => setNotice(""), 2200); };

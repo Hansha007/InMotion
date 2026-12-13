@@ -11,7 +11,7 @@ function Topbar({ isSidebarOpen, onMenuClick }) {
   const [isCompactSearchOpen, setIsCompactSearchOpen] = useState(false);
 
   return (
-    <header className="fixed left-[var(--sidebar-width)] right-0 top-0 z-30 flex h-[var(--topbar-height)] min-w-0 items-center gap-2 border-b border-[#18304A] bg-[#020812]/95 px-3 backdrop-blur-md sm:gap-3 sm:px-4 xl:px-6">
+    <header className="inmotion-topbar fixed left-[var(--sidebar-width)] right-0 top-0 z-30 flex h-[var(--topbar-height)] min-w-0 items-center gap-2 border-b border-[#18304A] bg-[#020812]/95 px-3 backdrop-blur-md sm:gap-3 sm:px-4 xl:px-6">
       <button
         type="button"
         aria-label={isSidebarOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -24,20 +24,20 @@ function Topbar({ isSidebarOpen, onMenuClick }) {
       </button>
 
       {/* Search */}
-      <div className="hidden w-full min-w-0 max-w-[430px] flex-1 items-center gap-3 rounded-lg border border-[#18304A] bg-[#07111F] px-3.5 py-2.5 transition-all duration-200 focus-within:border-[#2196F3]/60 focus-within:shadow-[0_0_20px_rgba(33,150,243,0.06)] sm:flex">
+      <div className="inmotion-topbar-search hidden w-full min-w-0 max-w-[430px] flex-1 items-center gap-3 rounded-lg border border-[#18304A] bg-[#07111F] px-3.5 py-2.5 transition-all duration-200 focus-within:border-[#2196F3]/60 focus-within:shadow-[0_0_20px_rgba(33,150,243,0.06)] sm:flex">
         <Search
           size={17}
           strokeWidth={1.8}
-          className="shrink-0 text-[#7F91A8]"
+          className="inmotion-topbar-search-icon shrink-0 text-[#7F91A8]"
         />
 
         <input
           type="text"
           placeholder="Search shipments, vehicles, warehouses, routes..."
-          className="min-w-0 flex-1 bg-transparent text-[12px] text-[#F5F7FA] outline-none placeholder:text-[#6F7D8E]"
+          className="inmotion-topbar-search-input min-w-0 flex-1 bg-transparent text-[12px] text-[#F5F7FA] outline-none placeholder:text-[#6F7D8E]"
         />
 
-        <div className="flex items-center gap-1 rounded-md border border-[#18304A] bg-[#0B1728] px-2 py-1 text-[9px] text-[#6F7D8E]">
+        <div className="inmotion-topbar-shortcut flex items-center gap-1 rounded-md border border-[#18304A] bg-[#0B1728] px-2 py-1 text-[9px] text-[#6F7D8E]">
           <span>⌘</span>
           <span>K</span>
         </div>
@@ -52,14 +52,14 @@ function Topbar({ isSidebarOpen, onMenuClick }) {
         {isCompactSearchOpen ? <X size={18} /> : <Search size={18} />}
       </button>
       {isCompactSearchOpen && (
-        <div className="absolute left-3 right-3 top-[calc(100%+8px)] z-40 flex items-center gap-3 rounded-lg border border-[#18304A] bg-[#07111F] px-3.5 py-3 shadow-xl sm:hidden">
+        <div className="inmotion-topbar-search-popover absolute left-3 right-3 top-[calc(100%+8px)] z-40 flex items-center gap-3 rounded-lg border border-[#18304A] bg-[#07111F] px-3.5 py-3 shadow-xl sm:hidden">
           <Search size={17} className="shrink-0 text-[#7F91A8]" />
           <input
             autoFocus
             type="search"
             aria-label="Search shipments, vehicles, warehouses, and routes"
             placeholder="Search shipments, vehicles, routes..."
-            className="min-w-0 flex-1 bg-transparent text-sm text-[#F5F7FA] outline-none placeholder:text-[#6F7D8E]"
+            className="inmotion-topbar-search-input min-w-0 flex-1 bg-transparent text-sm text-[#F5F7FA] outline-none placeholder:text-[#6F7D8E]"
           />
         </div>
       )}
@@ -105,7 +105,7 @@ function Topbar({ isSidebarOpen, onMenuClick }) {
         <button
           type="button"
           aria-label="Notifications"
-          className="group relative mx-1 flex h-10 w-10 items-center justify-center rounded-lg text-[#8B9AAF] transition-all duration-200 hover:bg-[#0B1728] hover:text-[#F5F7FA] sm:mx-3"
+          className="inmotion-topbar-notifications group relative mx-1 flex h-10 w-10 items-center justify-center rounded-lg text-[#8B9AAF] transition-all duration-200 hover:bg-[#0B1728] hover:text-[#F5F7FA] sm:mx-3"
         >
           <Bell
             size={19}
@@ -123,7 +123,7 @@ function Topbar({ isSidebarOpen, onMenuClick }) {
         {/* Admin */}
         <button
           type="button"
-          className="group flex h-full items-center gap-2 px-2 transition-colors duration-200 hover:bg-[#07111F] sm:gap-3 sm:px-3 xl:px-4"
+          className="inmotion-topbar-profile group flex h-full items-center gap-2 px-2 transition-colors duration-200 hover:bg-[#07111F] sm:gap-3 sm:px-3 xl:px-4"
         >
           <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#18304A] bg-[#0B1728] text-[10px] font-semibold text-[#2196F3] transition-all duration-200 group-hover:border-[#2196F3]/40 group-hover:shadow-[0_0_14px_rgba(33,150,243,0.15)]">
             HM
